@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ağ Erişimi Kontrolü</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-dot {
+            height: 12px;
+            width: 12px;
+            background-color: #ef4444; /* Başlangıçta kırmızı (bağlı değil) */
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-text { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 2rem; }
+        
+        .btn {
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            color: white;
+        }
+        
+        .btn-connect { background: #10b981; } /* Yeşil */
+        .btn-connect:hover { background: #059669; }
+        
+        .btn-disconnect { background: #ef4444; } /* Kırmızı */
+        .btn-disconnect:hover { background: #dc2626; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="title">Ağ Yönetimi</h2>
+    <div class="status-text">
+        <span id="dot" class="status-dot"></span>
+        <span id="statusLabel">Bağlı Değil</span>
+    </div>
+
+    <form id="loginForm" method="POST" action="$auth_url">
+        <input type="hidden" name="accept_terms" value="yes">
+        <button type="submit" class="btn btn-connect">İnternete Bağlan</button>
+    </form>
+
+    <form id="logoutForm" method="POST" action="$logout_url" class="hidden">
+        <button type="submit" class="btn btn-disconnect">Bağlantıyı Kes</button>
+    </form>
+
+    <div style="margin-top: 1.5rem; font-size: 0.7rem; color: #64748b;">
+        Oturumunuz aktif olduğunda bu sayfa açık kalmalıdır.
+    </div>
+</div>
+
+<script>
+    // Peplink oturum durumunu bu değişkenle kontrol eder
+    // $is_logged_in değişkeni Peplink tarafından 1 (bağlı) veya 0 (bağlı değil) olarak doldurulur
+    var loggedIn = "$is_logged_in"; 
+
+    if (loggedIn == "1") {
+        // Kullanıcı bağlıysa: Bağlan butonunu gizle, Kes butonunu göster
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('logoutForm').classList.remove('hidden');
+        document.getElementById('statusLabel').innerText = "İnternet Erişimi Aktif";
+        document.getElementById('dot').style.backgroundColor = "#10b981";
+    }
+</script>
+
+</body>
+</html>
